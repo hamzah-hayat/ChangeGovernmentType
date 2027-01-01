@@ -1,10 +1,7 @@
-﻿##################################################
-# Convert Realm to Feudalism/Clan
-# by Linnéa Thimrén
-# Edited by Hamzah to ensure that player doesn't get decision in list
-##################################################
+﻿# CK3 1.21.2 (Florin), 80_major_decisions.txt
+# Preserve the vanilla AI paths. Player choices live in cgt_decisions.txt.
+# Original decisions by Linnéa Thimrén and Maxence Voleau.
 
-# A decision to feudalize the entire realm (wow!)
 convert_whole_realm_to_feudalism_decision = {
 	picture = {
 		trigger = {
@@ -19,6 +16,7 @@ convert_whole_realm_to_feudalism_decision = {
 		reference = "gfx/interface/illustrations/decisions/decision_realm.dds"
 	}
 	decision_group_type = major
+	sort_order = 100
 	desc = convert_whole_realm_to_feudalism_decision_desc
 
 	ai_check_interval_by_tier = {
@@ -33,69 +31,35 @@ convert_whole_realm_to_feudalism_decision = {
 	is_shown = {
 		is_ai = yes
 		government_has_flag = government_is_tribal
-		OR = {
-			top_liege = this
-			AND = {
-				top_liege != this
-				liege = {
-					NOR = {
-						government_has_flag = government_is_feudal
-						government_has_flag = government_is_clan
-					}
-				}
-			}
-		}
-	}
-
-	is_valid = {
-		has_realm_law = tribal_authority_3
-		custom_description = {
-			text = faith_is_reformed
-			subject = root
-			faith = { NOT = { has_doctrine_parameter = unreformed } }
-		}
-		prestige_level >= 2
-		capital_province.county = {
-			development_level >= convert_to_feudalism_development_requirement
-		}
-		custom_description = { #You need to have 70% of all (non-regional/unique) tribal innovations!
-			text = has_all_tribal_innovations
-			subject = root.culture
-			culture = {
-				calc_true_if = {
-					amount >= 9
-					has_innovation = innovation_motte
-					has_innovation = innovation_catapult
-					has_innovation = innovation_barracks
-					has_innovation = innovation_mustering_grounds
-					has_innovation = innovation_bannus
-					has_innovation = innovation_quilted_armor
-					has_innovation = innovation_gavelkind
-					has_innovation = innovation_crop_rotation
-					has_innovation = innovation_city_planning
-					has_innovation = innovation_casus_belli
-					has_innovation = innovation_plenary_assemblies
-					has_innovation = innovation_ledger
-					has_innovation = innovation_development_01
-					has_innovation = innovation_currency_01
+		trigger_if = {
+			limit = { top_liege != this }
+			liege = {
+				NOR = {
+					government_has_flag = government_is_feudal
+					government_has_flag = government_is_clan
+					government_has_flag = government_is_japan_feudal
 				}
 			}
 		}
 		trigger_if = {
-			limit = { government_has_flag = government_is_wanua }
+			limit = {
+				government_has_flag = government_is_wanua
+				is_ai = yes
+			}
 			faith = { has_doctrine = doctrine_monotheist }
 		}
 	}
 
+	is_valid = {
+		cgt_meets_reform_requirements = yes
+	}
+
 	is_valid_showing_failures_only = {
-		custom_tooltip = {
-			text = permafrost_feudal_ban
-			NOT = { culture = { has_cultural_parameter = permafrost_cannot_become_feudal } }
-		}
+		cgt_reform_allowed_by_culture = yes
 	}
 
 	cost = {
-		prestige = 200
+		prestige = cgt_reform_prestige_cost
 	}
 
 	effect = {
@@ -115,7 +79,7 @@ convert_whole_realm_to_feudalism_decision = {
 	}
 
 	ai_potential = {
-		NOT = { mpo_has_gok_mongol_empire_trigger = yes } #Stop the Mongols from slowing their conquest. 
+		NOT = { mpo_has_gok_mongol_empire_trigger = yes } #Stop the Mongols from slowing their conquest.
 	}
 
 	ai_will_do = {
@@ -123,18 +87,12 @@ convert_whole_realm_to_feudalism_decision = {
 	}
 }
 
-##################################################
-# Convert Realm to Tribalism
-# by Maxence Voleau
-# Edited by Hamzah to ensure that player doesn't get decision in list
-##################################################
-
-# A decision to deformalise the entire realm back into tribes.
 convert_to_tribalism_decision = {
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/decision_realm.dds"
 	}
-	decision_group_type = major
+	decision_group_type = realm
+	sort_order = 40
 	desc = convert_to_tribalism_decision_desc
 
 	ai_check_interval_by_tier = {
@@ -149,20 +107,20 @@ convert_to_tribalism_decision = {
 	is_shown = {
 		is_ai = yes
 		is_landed = yes
-		primary_title.tier >= tier_county
-		NOT = {
-			any_held_title = {
-				title_tier = county
-				title_province = {
-					NOT = { has_holding_type = tribal_holding }
-				}
-			}
-		}
 		OR = {
 			government_has_flag = government_is_feudal
 			government_has_flag = government_is_clan
 			government_has_flag = government_is_mandala
 		}
+		NOT = {
+			any_held_title = {
+				title_tier = county
+				title_province ?= {
+					NOT = { has_holding_type = tribal_holding }
+				}
+			}
+		}
+		primary_title.tier >= tier_county
 	}
 
 	is_valid = {

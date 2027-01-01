@@ -54,3 +54,20 @@ Built for CK3 1.18.* (Crane)
 
 ## Features
     - None
+
+# 1.5.0
+
+Built for CK3 1.21.2 (Florin)
+
+## Fixes
+
+- Limit holding changes to the deciding ruler's sub-realm. Embrace Tribalism only removes occupied non-tribal secondary holdings after the county capital becomes tribal.
+- Create Sōryō noble families when each eligible house head adopts the government. Skip existing family titles.
+- Award the legend seed once when the player confirms a reform with legends enabled. Cancelling refunds the full prestige cost.
+- Explain which vassals change government and which holdings are destroyed. Use the chosen government in messages to player vassals.
+
+## Changes
+
+- Update the vanilla AI decisions and the player reform requirements for settlement size, innovations, faith and culture.
+- Full reform now costs 500 prestige. The Feudal and Clan swaps and Embrace Tribalism still cost 150.
+- Use the game's tribal holding conversion effect and the new prosperity and district rules for bonus holdings.
