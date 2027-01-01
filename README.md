@@ -6,7 +6,7 @@ Choose how to govern your realm when you leave tribal rule. You can adopt Feudal
 
 | Decision | Prestige | Who changes government |
 | --- | ---: | --- |
-| Adopt a New Government | 500 | You and all existing direct and indirect vassals, including non-tribal rulers |
+| Adopt a New Government | 500 | You and all direct and indirect vassals except mayors and clergy |
 | Adopt Feudalism | 150 | You and your Clan vassals at every level |
 | Adopt Clan Ways | 150 | You and your Feudal vassals at every level |
 | Embrace Tribalism | 150 | You and your Feudal, Clan and Mandala vassals at every level |
@@ -18,7 +18,7 @@ Choose how to govern your realm when you leave tribal rule. You can adopt Feudal
 Adopt a New Government uses the full reform requirements from CK3 1.21.2, including Absolute Tribal Authority, fame level 2, a capital settlement of size 2 or higher and 10 of the 15 listed tribal innovations. The usual faith and cultural requirements apply, including the exception for qualifying unreformed West African faiths. The separate vanilla decisions to adopt a liege’s ways remain available where applicable.
 
 - Confirm your choice to convert tribal holdings into castles. The game uses existing building levels when generating replacement buildings. Eligible counties can also gain a city or temple.
-- As in 1.4.2, full reform includes existing mayors and clergy. Their new government may be incompatible with their cities or temples. The decision leaves those holdings in place. Mayors and priests created by the reform keep their own governments.
+- Mayors and clergy keep their governments under all three choices. This covers landed republican rulers and both theocratic and ecclesiastical rulers. All other vassals follow your choice, including landless patricians and rulers who serve under a mayor or bishop.
 - With Sōryō, house heads of count rank or higher who lack a noble family title receive one.
 - With legends enabled, confirming the reform grants a legitimising legend seed. Cancelling refunds the full cost and leaves the realm unchanged.
 

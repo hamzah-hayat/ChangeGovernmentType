@@ -6,9 +6,19 @@ cgt_confirm_reform_effect = {
 	gain_legitimizing_legend_seed_tooltip_effect = yes
 
 	hidden_effect = {
-		# Include existing non-tribal vassals as in 1.4.2. New mayors and priests
-		# from the bonus holdings must keep their own governments.
+		# Check each vassal's original government before changing the ruler's.
+		# Ecclesiastical rulers share the theocracy flag. Landless patricians
+		# share the republic flag with mayors but should still convert.
 		every_vassal_or_below = {
+			limit = {
+				NOR = {
+					government_has_flag = government_is_theocracy
+					AND = {
+						government_has_flag = government_is_republic
+						is_landed = yes
+					}
+				}
+			}
 			add_to_temporary_list = cgt_reforming_vassals
 		}
 		$ADOPT$ = yes
