@@ -1,0 +1,110 @@
+﻿# Both paths must stay inside the deciding ruler's sub-realm, including
+# when that ruler is a vassal. The decision saves the ruler as scope:actor.
+cgt_upgrade_tribal_holdings_effect = {
+	every_sub_realm_county = {
+		limit = {
+			any_county_province = { has_holding_type = tribal_holding }
+		}
+
+		# Reserve an available holy site for a temple before placing cities.
+		if = {
+			limit = {
+				NOT = { any_county_province = { has_holding_type = church_holding } }
+			}
+			random_county_province = {
+				limit = {
+					has_holding = no
+					barony_cannot_construct_holding = no
+					barony = { is_holy_site_of = root.faith }
+				}
+				set_holding_type = church_holding
+				remove_preserved_wilderness_effect = yes
+			}
+		}
+
+		cgt_try_bonus_holding_effect = { HOLDING = city_holding CHANCE = 60 }
+		cgt_try_bonus_holding_effect = { HOLDING = church_holding CHANCE = 50 }
+
+		every_county_province = {
+			limit = { has_holding_type = tribal_holding }
+			holding_convert_tribal_keeping_buildings_effect = { HOLDING = castle_holding }
+		}
+	}
+}
+
+# County scope. Use the same placement preferences and chances for both
+# bonus holding types as the Florin full reform decision.
+cgt_try_bonus_holding_effect = {
+	if = {
+		limit = {
+			NOT = { any_county_province = { has_holding_type = $HOLDING$ } }
+			any_county_province = { has_holding = no }
+		}
+		random_county_province = {
+			limit = {
+				has_holding = no
+				barony_cannot_construct_holding = no
+				cgt_favoured_holding_terrain = yes
+				is_coastal = yes
+				has_special_district_slot = no
+			}
+			alternative_limit = {
+				has_holding = no
+				barony_cannot_construct_holding = no
+				cgt_favoured_holding_terrain = yes
+				has_special_district_slot = no
+			}
+			alternative_limit = {
+				has_holding = no
+				barony_cannot_construct_holding = no
+				cgt_favoured_holding_terrain = yes
+			}
+			alternative_limit = {
+				has_holding = no
+				barony_cannot_construct_holding = no
+			}
+			random = {
+				chance = $CHANCE$
+				modifier = {
+					add = county.prosperity_level
+				}
+				modifier = {
+					add = 50
+					this.county = root.capital_county
+				}
+				modifier = {
+					add = 20
+					cgt_favoured_holding_terrain = yes
+				}
+				set_holding_type = $HOLDING$
+				remove_preserved_wilderness_effect = yes
+			}
+		}
+	}
+}
+
+# Reversion intentionally removes non-tribal secondary holdings. Do so only
+# after this county's own capital has successfully become tribal.
+cgt_tribalize_holdings_effect = {
+	every_sub_realm_county = {
+		limit = { exists = title_province }
+		title_province = {
+			if = {
+				limit = { NOT = { has_holding_type = tribal_holding } }
+				holding_pre_tribalize_effect = yes
+				set_holding_type = tribal_holding
+			}
+		}
+		if = {
+			limit = { title_province = { has_holding_type = tribal_holding } }
+			every_county_province = {
+				limit = {
+					is_county_capital = no
+					has_holding = yes
+					NOT = { has_holding_type = tribal_holding }
+				}
+				remove_holding = yes
+			}
+		}
+	}
+}

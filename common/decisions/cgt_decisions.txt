@@ -1,7 +1,7 @@
 ﻿##################################################
 # GOVERNMENT DECISIONS
 ##################################################
-# Choose your Government Type from Tribal (Tribal -> Feudal or Clan or Soryo)
+# Choose your Government Type from Tribal (Tribal -> Feudal or Clan or Sōryō)
 # by Hamzah
 ##################################################
 
@@ -10,7 +10,7 @@ cgt_convert_whole_realm_government_type_from_tribal_decision = {
 	picture = {
 		trigger = {
 			has_tgp_dlc_trigger = yes
-			liege = {
+			liege ?= {
 				culture = { has_cultural_pillar = heritage_japonic }
 			}
 		}
@@ -22,6 +22,7 @@ cgt_convert_whole_realm_government_type_from_tribal_decision = {
 	}
 
 	decision_group_type = major
+	sort_order = 100
 	desc = cgt_convert_whole_realm_government_type_from_tribal_decision_desc
 
 	ai_check_interval_by_tier = {
@@ -33,65 +34,32 @@ cgt_convert_whole_realm_government_type_from_tribal_decision = {
 		hegemony = 0
 	}
 
-	# This decision is shown if we are an independent tribal ruler or are a tribal ruler with a liege that has fuedal/clan government
+	# The player can choose a government even when a through-liege route exists.
 	is_shown = {
 		is_ai = no
 		government_has_flag = government_is_tribal
 	}
 
-	# Same needs as Vanilla
-	# 1. Absolute Tribal Authority
-	# 2. Reformed faith
-	# 3. Prestige level two or above
-	# 4. Capital development is 10 or 5 if any neighbour has feudal/clan government
-	# 5. We need 70% of tribal innovations
-
 	is_valid = {
-		has_realm_law = tribal_authority_3
-		custom_description = {
-			text = faith_is_reformed
-			subject = root
-			faith = { NOT = { has_doctrine_parameter = unreformed } }
-		}
-		prestige_level >= 2
-		capital_province.county = {
-			development_level >= convert_to_feudalism_development_requirement
-		}
-
-		custom_description = { #You need to have 70% of all (non-regional/unique) tribal innovations!
-			text = has_all_tribal_innovations
-			subject = root.culture
-			culture = {
-				calc_true_if = {
-					amount >= 9
-					has_innovation = innovation_motte
-					has_innovation = innovation_catapult
-					has_innovation = innovation_barracks
-					has_innovation = innovation_mustering_grounds
-					has_innovation = innovation_bannus
-					has_innovation = innovation_quilted_armor
-					has_innovation = innovation_gavelkind
-					has_innovation = innovation_crop_rotation
-					has_innovation = innovation_city_planning
-					has_innovation = innovation_casus_belli
-					has_innovation = innovation_plenary_assemblies
-					has_innovation = innovation_ledger
-					has_innovation = innovation_development_01
-					has_innovation = innovation_currency_01
-				}
-			}
-		}
+		cgt_meets_reform_requirements = yes
 	}
 
-	# Same cost as Vanilla, 200 prestige
+	is_valid_showing_failures_only = {
+		cgt_reform_allowed_by_culture = yes
+	}
+
 	cost = {
-		prestige = 200
+		prestige = cgt_reform_prestige_cost
 	}
 
 	effect = {
-		trigger_event = cgt_events.0001
+		custom_tooltip = cgt_reform_preview
 		save_scope_as = actor
+		trigger_event = cgt_events.0001
 	}
+
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
 }
 
 ##################################################
@@ -128,20 +96,9 @@ cgt_convert_clan_to_feudalism_decision = {
 	}
 
 	effect = {
-		trigger_event = major_decisions.0001
-		save_scope_as = actor
-		
-		change_government = feudal_government
-		
-		hidden_effect = {
-			every_vassal_or_below = {
-				limit = { government_has_flag = government_is_clan }
-				change_government = feudal_government
-				trigger_event = {
-					id = major_decisions.0002
-					days = 3
-				}
-			}
+		cgt_swap_government_effect = {
+			FROM = government_is_clan
+			TO = feudal_government
 		}
 	}
 
@@ -183,20 +140,9 @@ cgt_convert_feudalism_to_clan_decision = {
 	}
 
 	effect = {
-		trigger_event = major_decisions.0001
-		save_scope_as = actor
-		
-		change_government = clan_government
-		
-		hidden_effect = {
-			every_vassal_or_below = {
-				limit = { government_has_flag = government_is_feudal }
-				change_government = clan_government
-				trigger_event = {
-					id = major_decisions.0002
-					days = 3
-				}
-			}
+		cgt_swap_government_effect = {
+			FROM = government_is_feudal
+			TO = clan_government
 		}
 	}
 
@@ -211,17 +157,17 @@ cgt_convert_feudalism_to_clan_decision = {
 
 ##################################################
 # Revert to Tribalism
-# A copy of the original decision, just for players and with less restrictions
+# Players may revert even if they hold settled counties.
 # by Hamzah
 ##################################################
 
-# A decision to deformalise the entire realm back into tribes.
+# Only the player’s own sub-realm is affected.
 cgt_convert_to_tribalism_decision = {
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/decision_realm.dds"
 	}
 	decision_group_type = major
-	desc = convert_to_tribalism_decision_desc
+	desc = cgt_convert_to_tribalism_decision_desc
 
 	ai_check_interval_by_tier = {
 		barony = 0
@@ -236,11 +182,7 @@ cgt_convert_to_tribalism_decision = {
 		is_landed = yes
 		primary_title.tier >= tier_county
 		is_ai = no
-		OR = {
-			government_has_flag = government_is_feudal
-			government_has_flag = government_is_clan
-			government_has_flag = government_is_mandala
-		}
+		cgt_can_revert_government = yes
 	}
 
 	cost = {
@@ -248,31 +190,20 @@ cgt_convert_to_tribalism_decision = {
 	}
 
 	effect = {
-		trigger_event = major_decisions.0200
-		change_government = tribal_government
-
+		save_scope_as = actor
 		custom_tooltip = cgt_convert_to_tribalism_decision_convert_realm_tooltip
-
 		hidden_effect = {
-			convert_whole_realm_to_tribal_effect = yes
+			cgt_tribalize_holdings_effect = yes
 		}
-
+		change_government = tribal_government
 		hidden_effect = {
 			every_vassal_or_below = {
-				limit = {
-					OR = {
-						government_has_flag = government_is_feudal
-						government_has_flag = government_is_clan
-						government_has_flag = government_is_mandala
-					}
-				}
+				limit = { cgt_can_revert_government = yes }
 				change_government = tribal_government
-				trigger_event = {
-					id = major_decisions.0002
-					days = 3
-				}
+				cgt_notify_vassal_effect = yes
 			}
 		}
+		trigger_event = major_decisions.0200
 	}
 
 	ai_potential = {

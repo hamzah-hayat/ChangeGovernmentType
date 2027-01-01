@@ -1,0 +1,88 @@
+﻿# Keep the full reform requirements identical for both decision paths.
+
+cgt_meets_reform_requirements = {
+	has_realm_law = tribal_authority_3
+	trigger_if = {
+		limit = {
+			faith = { has_doctrine_parameter = unreformed }
+			faith_qualifies_for_west_african_pagan_feudalisation_trigger = yes
+		}
+		OR = {
+			custom_description = {
+				text = faith_is_reformed
+				subject = root
+				faith = { NOT = { has_doctrine_parameter = unreformed } }
+			}
+			calc_true_if = {
+				amount >= 2
+				realm_size >= minor_realm_size
+				highest_held_title_tier >= tier_kingdom
+				custom_tooltip = {
+					text = convert_whole_realm_to_feudalism_west_african_pagan_decision.tt.vassal_count
+					any_vassal = { count >= convert_whole_realm_to_feudalism_west_african_pagan_decision_vassal_count_value }
+				}
+			}
+		}
+	}
+	trigger_else = {
+		custom_description = {
+			text = faith_is_reformed
+			subject = root
+			faith = { NOT = { has_doctrine_parameter = unreformed } }
+		}
+	}
+	prestige_level >= 2
+	capital_province = {
+		province_size_level >= 2
+	}
+	custom_description = { # Florin counts 10 of the 15 listed innovations.
+		text = has_all_tribal_innovations
+		subject = root.culture
+		culture = {
+			calc_true_if = {
+				amount >= 10
+				has_innovation = innovation_motte
+				has_innovation = innovation_catapult
+				has_innovation = innovation_barracks
+				has_innovation = innovation_mustering_grounds
+				has_innovation = innovation_bannus
+				has_innovation = innovation_quilted_armor
+				has_innovation = innovation_pattern_welding
+				has_innovation = innovation_gavelkind
+				has_innovation = innovation_crop_rotation
+				has_innovation = innovation_city_planning
+				has_innovation = innovation_casus_belli
+				has_innovation = innovation_plenary_assemblies
+				has_innovation = innovation_ledger
+				has_innovation = innovation_prosperity_01
+				has_innovation = innovation_currency_01
+			}
+		}
+	}
+}
+
+cgt_reform_allowed_by_culture = {
+	custom_tooltip = {
+		text = permafrost_feudal_ban
+		NOT = { culture = { has_cultural_parameter = permafrost_cannot_become_feudal } }
+	}
+}
+
+# Used by the reversion decision and the matching vassal filter.
+cgt_can_revert_government = {
+	OR = {
+		government_has_flag = government_is_feudal
+		government_has_flag = government_is_clan
+		government_has_flag = government_is_mandala
+	}
+}
+
+# Province scope.
+cgt_favoured_holding_terrain = {
+	OR = {
+		terrain = floodplains
+		terrain = oasis
+		terrain = farmlands
+		terrain = terraced_hills
+	}
+}

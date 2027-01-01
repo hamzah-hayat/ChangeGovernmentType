@@ -1,9 +1,6 @@
 ﻿namespace = cgt_events
 
-# Decisions:
-# decision_change_government_type, by Hamzah
-
-# This is the popup screen that we see 
+# The decision pays the cost. Only the three confirmations reform the realm.
 cgt_events.0001 = {
 	type = character_event
 	title = cgt_events.0001.t
@@ -15,37 +12,25 @@ cgt_events.0001 = {
 		animation = storyteller
 	}
 
-	immediate = {
-		if = {
-			limit = {
-				has_character_flag = ready_to_receive_seed
-			}
-			legend_seed_great_deed_dynasty_effect = yes
-			remove_character_flag = ready_to_receive_seed
-		}
-	}
-
 	option = {
 		name = cgt_events.0001.feudal
-		convert_whole_realm_to_feudal_effect = yes
+		cgt_confirm_reform_effect = { ADOPT = cgt_adopt_feudal_effect }
 	}
 
 	option = {
 		name = cgt_events.0001.clan
-		convert_whole_realm_to_clan_effect = yes
+		cgt_confirm_reform_effect = { ADOPT = cgt_adopt_clan_effect }
 	}
 
-	option = { 
-		trigger = {
-			has_tgp_dlc_trigger = yes
-		}
-
+	option = {
+		trigger = { has_tgp_dlc_trigger = yes }
 		name = cgt_events.0001.feudal_japan
-		convert_whole_realm_to_feudal_japan_effect = yes
+		custom_tooltip = cgt_soryo_noble_families
+		cgt_confirm_reform_effect = { ADOPT = cgt_adopt_soryo_effect }
 	}
 
 	option = {
 		name = cgt_events.0001.cancel
-		add_prestige_no_experience = 200
+		add_prestige_no_experience = cgt_reform_prestige_cost
 	}
 }

@@ -1,0 +1,2 @@
+﻿# The two decisions and the cancellation refund must always agree.
+cgt_reform_prestige_cost = 500
